@@ -1,0 +1,3 @@
+-- Database setup placeholder.
+-- Add project-owned setup SQL here when the next task defines it.
+-- Keep supplied source databases and backups outside version control.
