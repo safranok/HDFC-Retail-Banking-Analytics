@@ -1,6 +1,6 @@
 # HDFC Retail Banking Analytics
 
-Student: To be completed by student  
+Student: Safran  
 Course/Batch: To be completed by student
 
 ## Project Question
