@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" width="320" height="64">
+  <!-- HDFC Bank Iconic Emblem -->
+  <rect x="4" y="8" width="48" height="48" fill="#ED232A" rx="3"/>
+  <rect x="24" y="8" width="8" height="48" fill="#FFFFFF"/>
+  <rect x="4" y="28" width="48" height="8" fill="#FFFFFF"/>
+  <rect x="16" y="20" width="24" height="24" fill="#FFFFFF"/>
+  <rect x="20" y="24" width="16" height="16" fill="#004C8F"/>
+  <!-- Dark Navy Wordmark for Light Surfaces -->
+  <text x="66" y="34" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="23" font-weight="800" fill="#003B73" letter-spacing="1.2">HDFC BANK</text>
+  <text x="67" y="50" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#64748B" letter-spacing="1.8">RETAIL PRODUCTS ANALYTICS</text>
+</svg>
