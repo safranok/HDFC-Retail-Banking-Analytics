@@ -534,19 +534,14 @@ with col2:
             .count()
             .rename(columns={"holding_id": "holdings"})
         )
-        fig2 = px.bar(
+        fig2 = px.treemap(
             demo_counts,
-            x=c2_dim,
-            y="holdings",
+            path=[c2_dim, "product"],
+            values="holdings",
             color="product",
-            barmode="group",
             color_discrete_sequence=PALETTE,
         )
-        fig2.update_layout(
-            xaxis_title=c2_dim.replace("_", " ").title(),
-            yaxis_title="Holdings",
-            legend_title="",
-        )
+        fig2.update_traces(textinfo="label+value+percent parent")
         st.plotly_chart(style_fig(fig2), width="stretch")
 
 # -----------------------------------------------------------------------------
@@ -595,10 +590,10 @@ with col4:
             customers_df["city"].value_counts().head(12).index.tolist()
         )
         c4_city = c4_f1.selectbox("Filter by City", top_cities, key="c4_city")
-        c4_metric = c4_f2.selectbox(
-            "Primary Bar Metric",
-            ["Churn Rate (%)", "Avg Customer Balance (INR)"],
-            key="c4_metric",
+        c4_labels = c4_f2.selectbox(
+            "Point Labels",
+            ["Show Product Names", "Hide Labels"],
+            key="c4_labels",
         )
 
         df_c4 = filtered_holdings
@@ -612,24 +607,25 @@ with col4:
                 avg_balance=("total_balance_inr", "mean"),
                 holders=("customer_id", "nunique"),
             )
-            .sort_values(
-                "churn_rate" if c4_metric.startswith("Churn") else "avg_balance",
-                ascending=False,
-            )
+            .sort_values("churn_rate", ascending=False)
         )
-        y_col = "churn_rate" if c4_metric.startswith("Churn") else "avg_balance"
-        fig4 = px.bar(
+        fig4 = px.scatter(
             prod_perf,
-            x="product",
-            y=y_col,
-            color="churn_rate" if y_col == "avg_balance" else "avg_balance",
-            color_continuous_scale=["#DBEAFE", "#004C8F", "#ED232A"],
+            x="avg_balance",
+            y="churn_rate",
+            size="holders",
+            color="product",
+            text="product" if c4_labels == "Show Product Names" else None,
+            size_max=46,
+            color_discrete_sequence=PALETTE,
             hover_data={"holders": ":,", "churn_rate": ":.2f", "avg_balance": ":,.0f"},
         )
+        if c4_labels == "Show Product Names":
+            fig4.update_traces(textposition="top center")
         fig4.update_layout(
-            xaxis_title="",
-            yaxis_title=c4_metric,
-            coloraxis_colorbar_title="Balance" if y_col == "churn_rate" else "Churn %",
+            xaxis_title="Avg Customer Balance (INR)",
+            yaxis_title="Customer Churn Rate (%)",
+            showlegend=False,
         )
         st.plotly_chart(style_fig(fig4), width="stretch")
 
@@ -696,21 +692,15 @@ with col6:
                 )
                 .sort_values("loans", ascending=False)
             )
-            fig6 = px.bar(
+            fig6 = px.pie(
                 loan_summary,
-                x="loan_type",
-                y="loans",
-                color="default_rate",
-                text="loans",
-                color_continuous_scale=["#DBEAFE", "#004C8F", "#ED232A"],
+                names="loan_type",
+                values="loans",
+                hole=0.48,
+                color_discrete_sequence=PALETTE,
                 hover_data={"avg_principal": ":,.0f", "default_rate": ":.2f"},
             )
-            fig6.update_traces(texttemplate="%{text:,}", textposition="outside")
-            fig6.update_layout(
-                xaxis_title="Loan Type",
-                yaxis_title="Number of Loans",
-                coloraxis_colorbar_title="Default %",
-            )
+            fig6.update_traces(textposition="inside", textinfo="percent+label")
             st.plotly_chart(style_fig(fig6, height=370), width="stretch")
         else:
             anom = (
@@ -720,16 +710,12 @@ with col6:
                 .rename(columns={"holding_id": "after_churn_rows"})
                 .sort_values("after_churn_rows", ascending=False)
             )
-            fig6 = px.bar(
+            fig6 = px.pie(
                 anom,
-                x="product",
-                y="after_churn_rows",
-                text="after_churn_rows",
-                color_discrete_sequence=[HDFC_RED],
+                names="product",
+                values="after_churn_rows",
+                hole=0.48,
+                color_discrete_sequence=PALETTE,
             )
-            fig6.update_traces(texttemplate="%{text:,}", textposition="outside")
-            fig6.update_layout(
-                xaxis_title="Product",
-                yaxis_title="Holdings Started After Churn",
-            )
+            fig6.update_traces(textposition="inside", textinfo="percent+value")
             st.plotly_chart(style_fig(fig6, height=370), width="stretch")
