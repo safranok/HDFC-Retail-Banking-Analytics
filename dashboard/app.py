@@ -215,7 +215,7 @@ def inject_executive_theme() -> None:
         }}
 
         /* Tab Bar Styling */
-        div[data-baseweb="tab-list"] {
+        div[data-baseweb="tab-list"] {{
             background: #FFFFFF;
             border: 1px solid #E2E8F0;
             border-radius: 12px;
@@ -223,17 +223,17 @@ def inject_executive_theme() -> None:
             gap: 8px;
             margin-bottom: 14px;
             box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-        }
-        button[data-baseweb="tab"] {
+        }}
+        button[data-baseweb="tab"] {{
             font-weight: 600 !important;
             color: #475569 !important;
             border-radius: 8px !important;
             padding: 8px 16px !important;
-        }
-        button[data-baseweb="tab"][aria-selected="true"] {
+        }}
+        button[data-baseweb="tab"][aria-selected="true"] {{
             background: #EFF6FF !important;
             color: #004C8F !important;
-        }
+        }}
         </style>
         """,
         unsafe_allow_html=True,
