@@ -1,6 +1,9 @@
-data/raw/
-data/processed/
-backups/
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+backups/*
+!backups/.gitkeep
 .env
 *.csv
 .venv/
